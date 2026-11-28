@@ -1,0 +1,167 @@
+{
+  "groups": {
+    "old": [
+      "lin"
+    ],
+    "new": [
+      "he"
+    ],
+    "assist": [
+      "lu"
+    ]
+  },
+  "dirs": [
+    [
+      "/old",
+      "old",
+      {
+        "owner": "rwx",
+        "group": "rx",
+        "other": ""
+      },
+      {}
+    ],
+    [
+      "/new",
+      "new",
+      {
+        "owner": "rwx",
+        "group": "rwx",
+        "other": "",
+        "g:old": "x",
+        "mask": "rwx"
+      },
+      {
+        "group": "rw",
+        "other": "",
+        "mask": "rw"
+      }
+    ],
+    [
+      "/reserve",
+      "assist",
+      {
+        "owner": "rwx",
+        "group": "rx",
+        "other": ""
+      },
+      {}
+    ]
+  ],
+  "files": [
+    [
+      "/old/draft",
+      "31",
+      "svc",
+      "old",
+      {
+        "owner": "rw",
+        "group": "r",
+        "other": "",
+        "g:new": "rw",
+        "mask": "r"
+      },
+      12
+    ],
+    [
+      "/new/draft",
+      "31",
+      "svc",
+      "old",
+      {
+        "owner": "rw",
+        "group": "r",
+        "other": "",
+        "g:new": "rw",
+        "mask": "r"
+      },
+      12
+    ],
+    [
+      "/new/thumb",
+      "32",
+      "svc",
+      "new",
+      {
+        "owner": "rw",
+        "group": "rw",
+        "other": ""
+      },
+      4
+    ]
+  ],
+  "request": {
+    "allow": [
+      [
+        "lin",
+        "/old/draft",
+        "read"
+      ],
+      [
+        "he",
+        "/new/draft",
+        "write"
+      ]
+    ],
+    "deny": [
+      [
+        "he",
+        "/old/draft",
+        "read"
+      ],
+      [
+        "lu",
+        "/reserve/shared",
+        "read"
+      ]
+    ]
+  },
+  "receipts": [
+    [
+      18,
+      "link",
+      "/reserve/shared",
+      "31"
+    ],
+    [
+      22,
+      "membership",
+      "assist",
+      [
+        "lu",
+        "he"
+      ]
+    ],
+    [
+      24,
+      "file-revision",
+      "31",
+      13
+    ],
+    [
+      29,
+      "copy-return",
+      "31",
+      "41",
+      12
+    ],
+    [
+      31,
+      "acl-write",
+      "32",
+      "confirmed"
+    ]
+  ],
+  "volume": "stage-vol",
+  "dirOwners": {
+    "/old": "svc",
+    "/new": "svc",
+    "/reserve": "svc"
+  },
+  "rootTraversal": [
+    "lin",
+    "he",
+    "lu",
+    "svc"
+  ]
+}
